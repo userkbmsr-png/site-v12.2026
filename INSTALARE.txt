@@ -1,0 +1,111 @@
+SiteConfigurabil-v2.1 – pachet de instalare
+===========================================
+
+Conținut (structura wp-content):
+  themes/primaria-beba-veche      tema, versiunea 2.2.1 (citește datele din SetareDate)
+  plugins/setaredate              pluginul SetareDate 1.4.0 (date localitate, pagini, meniu, texte AI)
+  plugins/setaredrive             pluginul SetareDrive 2.5.0 (fost pbv-site-enhancements; Google Drive și foldere pe server)
+  mu-plugins/pbv-sitepbv-v1.0-hardening.php   versiunea 1.1: doar securitate (fără pagini/pictogramă)
+  filterPostie.php                filtrul Postie: în titlul emailului se cere doar [public]
+
+ORDINEA INSTALĂRII
+1. Faceți copie de siguranță (fișiere + baza de date).
+2. Copiați folderul wp-content peste cel al site-ului, SAU instalați din WordPress cele 3 arhive
+   individuale (Aspect → Teme → Adaugă → Încarcă; Pluginuri → Adaugă → Încarcă).
+3. Pe site-ul existent: dezactivați și ștergeți pluginul vechi „pbv-site-enhancements”
+   și înlocuiți fișierul din mu-plugins cu cel din acest pachet.
+4. Activați tema. Aceasta pornește automat SetareDate și deschide ecranul de configurare.
+   Până la prima aplicare, vizitatorii văd o pagină goală.
+5. Activați pluginul SetareDrive.
+6. SetareDate: completați datele → „Salvează” → „Aplică modificările”.
+   (Butonul „Completează cu datele comunei Beba Veche” încarcă un exemplu.)
+7. Setări → SetareDrive: pentru fiecare secțiune (Formulare, Fotografii, Monitorul Oficial Local) setați,
+   opțional, un folder pe serverul site-ului (ex.: wp-content/uploads/documente/formulare; se creează
+   automat dacă lipsește) și/sau ID-ul unui folder Google Drive. Dacă sunt setate ambele, se folosește
+   folderul de pe server, iar Google Drive rămâne rezervă. Cheia API Google Drive este necesară doar
+   pentru folderele Google Drive. Folosiți „Testează” lângă fiecare câmp.
+8. Pentru texte AI („Istoric”, „Prezentare generală”, caseta din prima pagină): în SetareDate,
+   secțiunea „Despre …”, introduceți cheia API Anthropic (sau definiți SETAREDATE_ANTHROPIC_KEY
+   în wp-config.php) și apăsați „Generează texte cu AI”. Verificați faptele înainte de a aplica.
+
+NOTE
+- Compartimente → folder și buton: la „Aplică modificările”, SetareDate creează în wp-content/uploads/formulare
+  (sau în folderul local setat la SetareDrive → Formulare) câte un subfolder pentru fiecare compartiment
+  (ex.: stare-civila, asistenta-sociala), unde se încarcă fișierele prin FTP. Folderele deja existente care
+  corespund unui compartiment (ex.: „urbanism”, „registru-agricol”) se reutilizează, iar un compartiment
+  redenumit își redenumește și folderul, cu fișiere cu tot. Dacă locația Formulare nu era setată, devine
+  wp-content/uploads/formulare. La Google Drive subfolderele se creează manual (SetareDate afișează un mesaj).
+  Pagina Formulare are un buton pentru fiecare compartiment (în ordinea din SetareDate), apoi butoane pentru
+  folderele fără compartiment. Un compartiment fără fișiere arată „Nu există încă formulare pentru acest
+  compartiment”. Linkurile „Formulare” ale compartimentelor deschid direct butonul lor (/formulare/#compartiment).
+- Formulare pe subpaginile compartimentelor: formularele se încarcă direct în folderul „Formulare” din
+  SetareDrive (FTP în wp-content/uploads/formulare sau Google Drive). Pe subpagina fiecărui compartiment
+  (ex.: Stare Civilă) apare automat secțiunea „Formulare pentru acest compartiment” cu fișierele din subfolderul
+  corespunzător, verificat la fiecare afișare a paginii (Google Drive: cel mult 1 minut întârziere; dacă un
+  plugin de cache păstrează pagina, lista se actualizează la încărcare). Potrivirea subfolderului se face după
+  nume: „stare-civila” ↔ Stare Civilă, „urbanism” ↔ Urbanism & Amenajare, „registru-agricol” ↔ Registrul Agricol,
+  „taxe-si-impozite” ↔ Taxe și Impozite. Un compartiment fără subfolder nu afișează nimic (administratorii văd
+  o notă). Numele de tip „cerere-divort” se afișează „Cerere divort”. Nu se folosește o bază de evidență; pagina
+  „Formulare” continuă să arate butoanele pe subfoldere.
+- Ziarul local: în Setări → SetareDrive, secțiunea „Ziarul local”, setați (opțional) un folder pe server
+  (ex.: wp-content/uploads/ziar-local) și/sau un folder Google Drive. Folderul conține doar fișiere PDF.
+  Pagina Ziarul local (adresa /ziarul-local/) listează PDF-urile în stânga (cele mai noi după nume primele,
+  cu filtru) și afișează PDF-ul ales în zona largă din dreapta; fiecare ediție are link direct (#ediție).
+  Butonul din dreapta sus al antetului duce acum la Ziarul local. După actualizare apăsați „Aplică
+  modificările” în SetareDate, ca „Ziarul local” să apară și în meniul principal.
+- Textele predefinite Beba Veche („Completează cu datele comunei Beba Veche”) includ acum: Istoric, Prezentare
+  generală, textele celor 6 compartimente, Organigrama Primăriei, Consiliul Local și articolul sticky
+  „Porți deschise la frontieră”. Fiecare compartiment/pagină de administrație are în SetareDate un câmp pliat
+  „Text pagină”; articolele se gestionează în secțiunea „Articole inițiale” (se publică o singură dată).
+- Imaginile din textele predefinite (organigrame, harta) se descarcă din pbv.dev.mediarr.site în biblioteca
+  media la „Aplică modificările”. Dacă site-ul de test nu mai este accesibil, imaginile rămân legate de adresa
+  originală și aplicarea raportează acest lucru.
+- Un titlu de pagină schimbat direct în WordPress nu mai este suprascris la „Aplică modificările”, decât dacă
+  se schimbă denumirea în SetareDate.
+- Monitorul Oficial Local: arborele se afișează extins (folderele și primul nivel de subfoldere).
+- Căutarea din Monitorul Oficial Local are bifa „Caută în toate subfolderele”: bifată, caută în tot arhiva
+  (folderul rădăcină și toate subfolderele, recursiv; cel mult 200 de rezultate, cu calea folderului);
+  nebifată, caută doar în folderul deschis. La Google Drive prima căutare bifată parcurge arborele (listele
+  se păstrează apoi 15 minute în cache); dacă arhiva e foarte mare, rezultatele sunt marcate ca parțiale.
+- Prima pagină: dacă în SetareDate nu este aleasă „Imaginea specifică localității”, hero folosește bannerul
+  implicit al temei (cel din tema 1.2.0, cu monumentul Triplex Confinium). Cu imagine aleasă, fundalul devine
+  neutru și imaginea apare monocrom, în dreapta.
+- Prima pagină afișează postările sticky (cel mult 3, cele mai noi), fără a fi nevoie de eticheta „important”.
+- Postie: titlul emailului conține doar [public] (ex.: „[public] Titlul anunțului”); eticheta se scoate din titlu,
+  postarea devine sticky și se salvează în categoria implicită din Postie. Copiați filterPostie.php în wp-content.
+- „Salvează” păstrează o ciornă; site-ul se schimbă doar la „Aplică modificările”.
+- Paginile editate manual în WordPress nu sunt suprascrise decât dacă bifați „Înlocuiește și
+  paginile editate manual”.
+- Compartimentele eliminate din listă trec în ciornă; nu se șterg.
+- Folderele de pe server: se afișează PDF, DOC(X), XLS(X), PPT(X), ODT/ODS/ODP, RTF, TXT, CSV, XML, ZIP și imagini;
+  fișierele ascunse și alte tipuri sunt ignorate; linkurile sunt semnate, fără căi expuse. Fotografiile
+  sunt redimensionate automat în uploads/setaredrive-cache. Folderele de cod WordPress nu pot fi folosite.
+- Listele din Google Drive se păstrează 15 minute în cache (Setări → SetareDrive → Golește memoria cache).
+
+POSTIE (email → postare)
+- Setări → Postie → Mailserver: Connection = Sockets, Mail Protocol = IMAP-SSL, Port = 993.
+- Gmail: server imap.gmail.com, utilizator = adresa Gmail completă, parolă = „parolă de aplicație”
+  (16 caractere; necesită verificare în doi pași). Parola obișnuită nu mai este acceptată.
+- Căsuță de pe domeniu (cPanel): în cPanel → Email → Email Accounts → butonul „Connect Devices” de lângă
+  adresă → secțiunea „Mail Client Manual Settings” → „Secure SSL/TLS Settings”. Acolo sunt serverul
+  (mail.<domeniu>), portul IMAP 993 și utilizatorul. Utilizatorul este ADRESA COMPLETĂ
+  (ex.: secretariat@primariabebaveche.ro), nu doar „secretariat”; parola este a căsuței de email.
+- Mesajul „Authentication failed” după „Dovecot ready” înseamnă că serverul și portul sunt corecte,
+  iar utilizatorul sau parola nu sunt: verificați adresa completă, resetați parola căsuței
+  (Email Accounts → Manage → Password), testați aceeași pereche în Webmail, apoi lipiți parola în Postie
+  fără spații. Verificați și că adresa este o căsuță (nu doar un forwarder).
+- WP-Cron trebuie să fie activ (fără DISABLE_WP_CRON), sau se apelează wp-cron.php dintr-un cron de sistem.
+- Depanare: define('POSTIE_DEBUG', true); define('WP_DEBUG', true); define('WP_DEBUG_LOG', true); în wp-config.php.
+
+MODULE VBA (Word) – salvare PDF dispoziții în structura SetareDrive  (folderul vba/)
+- modPathManager.bas și mdCloud.bas: în editorul VBA ștergeți modulele vechi cu același nume, apoi
+  Fișier → Import.
+- Structura: <rădăcină Monitorul Oficial Local>\<Act>\<An>\fișier.pdf, identică local (oglinda lui
+  wp-content/uploads/monitorul-oficial-local, încărcată prin FTP) și în cloud (MofL). În SetareDrive:
+  Monitorul Oficial Local → folder pe server wp-content/uploads/monitorul-oficial-local și/sau ID-ul
+  folderului MofL din Google Drive.
+- Dispozițiile individuale (GRPD) se salvează implicit în afara arborelui public (…\..\dispozitii-interne\);
+  pentru a le publica, schimbați PUBLIC_GRPD / PUBLIC_PROIECTE_GRPD în True.
+- O singură dată, după import: rulați MigreazaFoldereCloud (mdCloud) pentru a înlocui folderele 4DPr și
+  4PDPr cu numele actelor și a muta PDF-urile existente pe ani.
+- Modulele presupun existența funcțiilor GetValueFromCC, numesimplu și a obiectului ConfigCache din proiect.
